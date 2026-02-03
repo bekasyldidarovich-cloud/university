@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="kz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDU University - Official Clone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --sdu-blue: #242050;
+        --sdu-orange: #fca358;
+        --sdu-gold: #d4af37;
+        --sdu-light-blue: #4a6ee0;
+        --bg-gray: #f9f9f9;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", "Helvetica", Arial, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-gray);
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+
+      .accessibility-icon {
+        position: fixed;
+        left: 0;
+        top: 150px;
+        background-color: var(--sdu-light-blue);
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        z-index: 1000;
+      }
+
+      .feedback-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 0;
+        background-color: var(--sdu-orange);
+        color: white;
+        padding: 15px 30px;
+        font-weight: bold;
+        border-radius: 0 10px 0 0;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 2px -2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .phone-fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background-color: var(--sdu-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        z-index: 1000;
+        cursor: pointer;
+        border: 2px solid white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s;
+      }
+      .phone-fab:hover {
+        transform: scale(1.1);
+      }
+
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        background: url(WhatsApp\ Image\ 2026-02-02\ at\ 23.42.52.jpeg)
+          center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 20px 50px;
+        gap: 20px;
+      }
+      .lang-switcher {
+        background-color: var(--sdu-orange);
+        padding: 8px 20px;
+        border-radius: 20px;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        display: flex;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .nav-area {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 10px;
+        width: 100%;
+        padding: 0 40px;
+      }
+      .nav-pill {
+        background-color: var(--sdu-blue);
+        padding: 15px 30px;
+        border-radius: 50px;
+        display: flex;
+        gap: 25px;
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-top: 40px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Logo Center */
+      .logo-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 40px;
+        text-align: center;
+      }
+      .logo-text {
+        font-family: "Times New Roman", serif;
+        font-size: 60px;
+        color: var(--sdu-gold);
+        letter-spacing: 5px;
+        line-height: 1;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      }
+      .anniversary {
+        color: var(--sdu-gold);
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .logo-number {
+        font-size: 36px;
+        color: white;
+        font-weight: bold;
+        border: 2px solid var(--sdu-gold);
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.2);
+        box-shadow: 0 0 15px var(--sdu-gold);
+      }
+
+      .hero-title {
+        margin-top: auto;
+        margin-bottom: 150px;
+        text-align: center;
+        color: white;
+        font-size: 42px;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        letter-spacing: 1px;
+      }
+
+      .section-container {
+        padding: 60px 80px;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .section-label {
+        background-color: var(--sdu-blue);
+        color: white;
+        padding: 15px 40px;
+        font-size: 18px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-radius: 8px;
+        letter-spacing: 1px;
+      }
+
+      .section-link {
+        color: #333;
+        font-size: 16px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-link:hover {
+        color: var(--sdu-orange);
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .news-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .news-card:hover {
+        transform: translateY(-5px);
+      }
+      .news-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+      .news-body {
+        padding: 25px;
+      }
+      .news-title {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+        color: #222;
+        margin-bottom: 15px;
+        height: 65px;
+        overflow: hidden;
+      }
+      .news-date {
+        font-size: 13px;
+        color: var(--sdu-orange);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      .events-row {
+        display: flex;
+        gap: 20px;
+        height: 400px;
+      }
+      .event-card {
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .event-small {
+        flex: 1;
+        background-color: #3b3b7c;
+        color: white;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .event-large {
+        flex: 2;
+        background-image:
+          linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent),
+          url("https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800");
+        padding: 40px;
+      }
+
+      .event-info h3 {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .event-info p {
+        color: #ddd;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+      .btn-event {
+        background-color: var(--sdu-orange);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .purple-bg {
+        background: #5d5d9a;
+        color: white;
+      }
+      .blue-bg {
+        background: #242050;
+        color: white;
+      }
+      .event-circle-text {
+        border: 2px solid white;
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .media-card {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        height: 350px;
+      }
+      .media-logo-area {
+        flex: 1.5;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .media-logo-area img {
+        max-width: 80%;
+        max-height: 80px;
+      }
+      .media-text-area {
+        flex: 1;
+        background-color: var(--sdu-orange);
+        color: white;
+        padding: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+      }
+
+      footer {
+        background-color: var(--sdu-blue);
+        color: white;
+        padding: 60px 80px 100px 80px; 
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .footer-left h2 {
+        font-family: "Times New Roman", serif;
+        color: white;
+        font-size: 32px;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+      }
+      .footer-left p {
+        color: #aaa;
+        font-size: 12px;
+        margin-top: 10px;
+        line-height: 1.6;
+        max-width: 300px;
+      }
+
+      .footer-links ul li {
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-social h4 {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #ccc;
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .social-icons i {
+        font-size: 24px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .social-icons i:hover {
+        color: var(--sdu-orange);
+      }
+      .footer-contacts div {
+        margin-bottom: 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      @media (max-width: 1024px) {
+        .nav-area {
+          flex-direction: column;
+          align-items: center;
+        }
+        .nav-pill {
+          display: none;
+        } 
+        .logo-center {
+          margin: 20px 0;
+        }
+        .news-grid,
+        .events-row,
+        .media-grid {
+          grid-template-columns: 1fr;
+          height: auto;
+          display: grid;
+        }
+        .event-large,
+        .event-small {
+          height: 300px;
+        }
+        .footer-content {
+          flex-direction: column;
+        }
+        .section-container {
+          padding: 40px 20px;
+        }
+        .top-bar {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accessibility-icon"><i class="fa-solid fa-wheelchair"></i></div>
+    <div class="feedback-btn">Кері байланыс үшін</div>
+    <div class="phone-fab"><i class="fa-solid fa-phone-volume"></i></div>
+
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="top-bar">
+          <i
+            class="fa-solid fa-magnifying-glass"
+            style="
+              color: var(--sdu-orange);
+              font-size: 18px;
+              margin-right: 20px;
+            "
+          ></i>
+          <div class="lang-switcher">
+            <span>KZ</span><span style="opacity: 0.6">RU</span
+            ><span style="opacity: 0.6">EN</span>
+          </div>
+        </div>
+
+        <div class="nav-area">
+          <nav class="nav-pill">
+            <a href="#">УНИВЕРСИТЕТ <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#"
+              >ТАЛАПКЕРЛЕРГЕ <i class="fa-solid fa-chevron-down"></i
+            ></a>
+            <a href="#"
+              >ФАКУЛЬТЕТТЕР <i class="fa-solid fa-chevron-down"></i
+            ></a>
+          </nav>
+
+          <div class="logo-center">
+            <div class="logo-text">SDU</div>
+            <div class="anniversary">Anniversary</div>
+            <div class="logo-number">30</div>
+          </div>
+
+          <nav class="nav-pill">
+            <a href="#">ҒЫЛЫМ <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#"
+              >БІЛІМ АЛУШЫЛАРҒА <i class="fa-solid fa-chevron-down"></i
+            ></a>
+            <a href="#"
+              >ДЕПАРТАМЕНТТЕР <i class="fa-solid fa-chevron-down"></i
+            ></a>
+          </nav>
+        </div>
+
+        <h1 class="hero-title">АРМАНЫҢА АНЫҚ БАС</h1>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="section-header">
+        <div class="section-label">ЖАҢАЛЫҚТАР</div>
+        <a href="#" class="section-link"
+          >Барлық жаңалықтар <i class="fa-solid fa-chevron-right"></i
+        ></a>
+      </div>
+
+      <div class="news-grid">
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600"
+            class="news-img"
+            alt="Students"
+          />
+          <div class="news-body">
+            <h3 class="news-title">
+              SDU University 306 үздік талапкерге 4 жылға жарамды гранттар мен
+              оқу ақысына жеңілдіктер ұсынады
+            </h3>
+            <div class="news-date">
+              <i class="fa-regular fa-calendar"></i> February 2, 2026
+            </div>
+          </div>
+        </div>
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600"
+            class="news-img"
+            alt="Conference"
+          />
+          <div class="news-body">
+            <h3 class="news-title">
+              Freedom Holding Corp. SDU University студенттерімен практикалық
+              тәжірибесімен бөлісуде
+            </h3>
+            <div class="news-date">
+              <i class="fa-regular fa-calendar"></i> January 28, 2026
+            </div>
+          </div>
+        </div>
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=600"
+            class="news-img"
+            alt="Award"
+          />
+          <div class="news-body">
+            <h3 class="news-title">
+              SDU University білім беру бағдарламалары «Атамекен» ұлттық
+              рейтингінде жоғары нәтиже көрсетті
+            </h3>
+            <div class="news-date">
+              <i class="fa-regular fa-calendar"></i> January 22, 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="section-header">
+        <div class="section-label">АЛДАҒЫ ІС-ШАРАЛАР</div>
+      </div>
+
+      <div class="events-row">
+        <div class="event-small purple-bg">
+          <div style="font-size: 12px; margin-bottom: 10px">
+            ПСИХОЛОГИЯЛЫҚ ҚОЛДАУ ОРТАЛЫҒЫ
+          </div>
+          <div class="event-circle-text">D-122</div>
+          <div style="font-size: 12px">Instagram: @sdu_psy</div>
+          <div style="font-size: 12px">Email: psy_center@sdu.edu.kz</div>
+        </div>
+
+        <div class="event-card event-large">
+          <div class="event-info">
+            <h3>TEACH SMART 2026 — ТІЛДІ ҮЙРЕТУДІҢ ЖАҢА ФОРМАТЫ</h3>
+            <p>
+              Офлайн: 12-16 қаңтар <br />
+              Онлайн (асинхронды): 12-30 қаңтар <br />
+              Көлемі: 72 сағат
+            </p>
+            <button class="btn-event">ТОЛЫҒЫРАҚ АҚПАРАТ</button>
+          </div>
+        </div>
+
+        <div class="event-small blue-bg">
+          <div
+            style="
+              font-size: 12px;
+              text-transform: uppercase;
+              margin-bottom: 20px;
+            "
+          >
+            «Аманат 111» бірыңғай мемлекеттік байланыс орталығы
+          </div>
+          <h2 style="font-size: 30px; margin-bottom: 10px">111</h2>
+          <div style="font-size: 14px; font-weight: bold">
+            НӨМЕРІНЕ ХАБАРЛАС
+          </div>
+          <button
+            style="
+              margin-top: 20px;
+              background: #fca358;
+              border: none;
+              padding: 5px 15px;
+              color: white;
+              border-radius: 5px;
+            "
+          >
+            Қоңырау шалу тегін!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="section-header">
+        <div class="section-label">БІЗ ТУРАЛЫ БАҚ</div>
+        <a href="#" class="section-link"
+          >Барлық БАҚ <i class="fa-solid fa-chevron-right"></i
+        ></a>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-card">
+          <div class="media-logo-area">
+            <h2 style="color: red; font-weight: 900; font-size: 40px">
+              Z<span style="color: black">KZ</span>
+            </h2>
+          </div>
+          <div class="media-text-area">Қазақстан – халықаралық білім хабы</div>
+        </div>
+        <div class="media-card">
+          <div class="media-logo-area">
+            <h3
+              style="
+                color: #66bb6a;
+                font-weight: bold;
+                border: 2px solid #66bb6a;
+                padding: 5px;
+              "
+            >
+              TENGRI<br /><span style="color: black; font-size: 12px"
+                >NEWS</span
+              >
+            </h3>
+          </div>
+          <div class="media-text-area">
+            SDU University стал первым вузом в Центральной Азии, полностью
+            аккредитованным по трём программам IB
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-logo-area">
+            <div
+              style="
+                background: red;
+                color: white;
+                padding: 10px;
+                font-weight: bold;
+              "
+            >
+              ADYRNA
+            </div>
+          </div>
+          <div class="media-text-area">
+            SDU University Орталық Азияда IB-дің үш бағдарламасы бойынша толық
+            аккредитация алған алғашқы ЖОО атанды
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-logo-area">
+            <h3 style="color: blue">QAZ365.KZ</h3>
+          </div>
+          <div class="media-text-area">
+            SDU University стал первым вузом в Центральной Азии, полностью
+            аккредитованным по трём программам IB
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-left">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 20px;
+              "
+            >
+              <i
+                class="fa-solid fa-wheat-awn"
+                style="font-size: 30px; margin-bottom: 5px"
+              ></i>
+              <h2>SDU</h2>
+              <span
+                style="
+                  letter-spacing: 5px;
+                  font-size: 10px;
+                  text-transform: uppercase;
+                "
+                >University</span
+              >
+            </div>
+          </div>
+          <p>&copy; 2023 Барлық құқықтар сақталған</p>
+          <p>
+            Алматы облысы, Қарасай ауданы<br />040900, Қаскелең қаласы, Абылай
+            хан көшесі 1/1
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <ul>
+            <li>САЙТ КАРТАСЫ</li>
+            <li>SDU-ДА ЖҰМЫС</li>
+            <li>ОНЛАЙН ТӨЛЕМ</li>
+            <li>ҚАБЫЛДАУ КОМИССИЯСЫ</li>
+            <li>ФАКУЛЬТЕТТЕР</li>
+            <li>ҚАУІПСІЗДІК ЕРЕЖЕЛЕР</li>
+          </ul>
+        </div>
+
+        <div class="footer-social">
+          <h4>ӘЛЕУМЕТТІК ЖЕЛІДЕМІЗ</h4>
+          <div class="social-icons">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-tiktok"></i>
+            <i class="fa-brands fa-telegram"></i>
+          </div>
+          <div class="footer-contacts">
+            <div><i class="fa-solid fa-phone"></i> +7 (727) 307 95 65</div>
+            <div><i class="fa-regular fa-envelope"></i> info@sdu.edu.kz</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
